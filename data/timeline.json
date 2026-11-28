@@ -2451,6 +2451,12 @@
      "kind": "PV 第2弾",
      "title": "アニメ 『デモンズ・クレスト』 PV第2弾",
      "by": "Warner Bros. Japan Anime"
+    },
+    {
+     "id": "H-QtHcjP0aY",
+     "kind": "ノンクレジットOP",
+     "title": "アニメ『デモンズ・クレスト』ノンクレジットオープニング Ado「シンカ」",
+     "by": "Warner Bros. Japan Anime"
     }
    ]
   }
@@ -2495,5 +2501,42 @@
   "note": "Roblox の人気運試しゲームと Ado さんのコラボ企画で、11 月 28 日から始まる。",
   "big": false,
   "x": "https://twitter.com/ado_staff/status/2124095478178398637"
+ },
+ {
+  "date": "2026-11-25",
+  "cat": "tieup",
+  "title": "「ビバヤタラメッタ」（TVアニメ『幼稚園WARS』オープニング）決定",
+  "note": "和田たけあきさんが作詞・作曲・編曲した新曲で、2027 年 4 月に始まるアニメのオープニングに決まった。",
+  "big": false,
+  "x": "https://twitter.com/ado_staff/status/2125514841523666991",
+  "tieup": {
+   "work": "TVアニメ『幼稚園WARS』オープニング",
+   "videos": [
+    {
+     "id": "o5Ua73kZCUU",
+     "kind": "第1弾PV（主題歌入り）",
+     "title": "【第1弾PV】TVアニメ『幼稚園WARS』｜2027年4月よりテレ東系列６局ネットにて放送開始！",
+     "by": "バンダイナムコフィルムワークス チャンネル"
+    }
+   ]
+  }
+ },
+ {
+  "date": "2026-11-26",
+  "cat": "release",
+  "title": "「シンカ」ミュージックビデオ公開",
+  "note": "現実とゲームの世界が重なり合う物語を描いた MV が YouTube で公開された。",
+  "big": false,
+  "videos": [
+   "シンカ"
+  ],
+  "x": "https://twitter.com/ado_staff/status/2125907669336617185"
+ },
+ {
+  "date": "2026-11-28",
+  "cat": "media",
+  "title": "Roblox「Sol’s RNG」をプレイするライブ配信",
+  "note": "コラボ企画の始まりに合わせ、Ado さんが初めて Roblox を遊ぶ様子を YouTube でライブ配信した。",
+  "big": false
  }
 ]

@@ -861,5 +861,22 @@
    "name": "ZIIEK",
    "x": "ZIIEK_VETH"
   }
+ ],
+ "シンカ": [
+  {
+   "role": "イラスト",
+   "name": "SKYん",
+   "x": "Skyn_blue"
+  },
+  {
+   "role": "映像",
+   "name": "ZIIEK",
+   "x": "ZIIEK_VETH"
+  },
+  {
+   "role": "3DCG",
+   "name": "Yudai Nakadono（VANLI）",
+   "x": "na0104no"
+  }
  ]
 }
