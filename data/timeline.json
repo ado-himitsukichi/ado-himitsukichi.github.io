@@ -2559,5 +2559,48 @@
   "title": "Roblox「Sol’s RNG」をプレイするライブ配信",
   "note": "コラボ企画の始まりに合わせ、Ado さんが初めて Roblox を遊ぶ様子を YouTube でライブ配信した。",
   "big": false
+ },
+ {
+  "date": "2026-12-02",
+  "cat": "award",
+  "title": "Spotify 年間ランキング「海外で最も再生された国内アーティスト」2 年連続 1 位",
+  "note": "2026 年の年間ランキングで、海外でいちばん聴かれた日本のアーティストに 2 年続けて選ばれた。",
+  "big": true,
+  "x": "https://twitter.com/ado_staff/status/2131293759128395939"
+ },
+ {
+  "date": "2026-12-09",
+  "cat": "media",
+  "title": "『2026 FNS歌謡祭』第2夜で「モンストロ」を歌唱",
+  "note": "映画『ブルーロック』主題歌「モンストロ」を、テレビで初めて歌った。",
+  "big": false,
+  "sfid": "37aa533",
+  "x": "https://twitter.com/ado_staff/status/2130629483929722916"
+ },
+ {
+  "date": "2026-12-11",
+  "cat": "media",
+  "title": "「年間ミュージックアワード2026」に出演決定（12/28 放送）",
+  "note": "日本テレビ系の年末の音楽特番「発表！今年イチバン聴いた歌」で、12 月 28 日 17:30 から生放送される。",
+  "big": false,
+  "x": "https://twitter.com/ado_staff/status/2131042503604531225"
+ },
+ {
+  "date": "2026-12-12",
+  "cat": "cover",
+  "title": "「Bad Apple!!」を歌ってみた",
+  "note": "ニコニコ動画だけに投稿（YouTube にはありません）。",
+  "big": false,
+  "videos": [
+   "cover:Bad Apple!!"
+  ]
+ },
+ {
+  "date": "2026-12-12",
+  "cat": "media",
+  "title": "ニコニコ 20 周年記念特番に出演",
+  "note": "歌い手としての出発点になったニコニコ動画の 20 周年を、生配信の特番でお祝いした。",
+  "big": false,
+  "x": "https://twitter.com/ado1024imokenp/status/2131724793271771269"
  }
 ]
