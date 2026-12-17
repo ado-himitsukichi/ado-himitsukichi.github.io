@@ -66,6 +66,9 @@ SL_DATE = {}
 for x in SETLISTS:
     SL_DATE.setdefault(x["date"], []).append(x)
 CREDITS = json.load(open(os.path.join(ROOT, "data", "credits.json"), encoding="utf-8"))  # MV の説明欄から: イラスト・映像の作り手と X
+# 再生回数。~/knowledge-os/raw/ado_x/ado_x.py が毎朝書き出す {"date", "yt": {動画ID: 回数}, "nico": {sm番号: 回数}}
+_vp = os.path.join(ROOT, "data", "views.json")
+VIEWS = json.load(open(_vp, encoding="utf-8")) if os.path.exists(_vp) else {"date": "", "yt": {}, "nico": {}}
 MAGS = sorted(json.load(open(os.path.join(ROOT, "data", "magazines.json"), encoding="utf-8")), key=lambda e: e["date"])
 T = sorted(json.load(open(os.path.join(ROOT, "data", "timeline.json"), encoding="utf-8")),
            key=lambda e: e["date"])
@@ -166,6 +169,26 @@ def where(m, svc):
     return f"{svc} で見る（Ado 公式チャンネル）" if svc == "YouTube" else "ニコニコ動画で見る（Ado さんの投稿）"
 
 
+def man(n):
+    """4億3525万回 / 709万回 / 9.2万回 の形（1 万未満はそのまま）"""
+    if n < 10_000:
+        return f"{n:,}回"
+    if n < 1_000_000:
+        return f"{n // 1000 / 10:g}万回"
+    o, m = divmod(n // 10_000, 10_000)
+    return (f"{o}億" if o else "") + (f"{m}万" if m or not o else "") + "回"
+
+
+def vc(m, svc):
+    """その動画の再生回数（取れていなければ 0）"""
+    return VIEWS["yt"].get(m.get("id"), 0) if svc == "yt" else VIEWS["nico"].get(m.get("nico"), 0)
+
+
+def vline(m):
+    a = [f'<span style="white-space:nowrap">{n} {man(vc(m, k))}</span>' for k, n in (("yt", "YouTube"), ("nico", "ニコニコ")) if vc(m, k)]
+    return f'<span class="vc">▶ {" ／ ".join(a)}</span>' if a else ""
+
+
 def credit_line(k):
     """MV の作り手（イラスト・映像）を、X のアカウントへのリンクつきで 1 行に。"""
     rows = CREDITS.get(k)
@@ -190,7 +213,7 @@ def mv_card(k):
         nico = f'<a class="nl" href="{nico_url(m["nico"])}" target="_blank" rel="noopener">ニコニコ動画でも見る →</a>'
     return (f'<div class="mvw"><a class="mv{" nc" if svc != "YouTube" else ""}" href="{href}" target="_blank" rel="noopener">'
             f'<span class="th"><img src="{src}" alt="" loading="lazy"><i>▶</i></span>'
-            f'<span class="mt">{esc(m["title"])}<small>{where(m, svc)}</small></span></a>{nico}{credit_line(k)}</div>')
+            f'<span class="mt">{esc(m["title"])}<small>{where(m, svc)}</small>{vline(m)}</span></a>{nico}{credit_line(k)}</div>')
 
 
 def x_embed(url):
@@ -278,7 +301,7 @@ def timeline(events, by_year=True):
 
 YEARS = sorted({e["date"][:4] for e in T})
 
-NAV = [("index.html", "基地トップ"), ("timeline.html", "全部の年表"), ("era/hajimari.html", "ニコニコ時代"), ("covers.html", "歌ってみた"), ("magazines.html", "雑誌インタビュー"),
+NAV = [("index.html", "基地トップ"), ("timeline.html", "全部の年表"), ("era/hajimari.html", "ニコニコ時代"), ("covers.html", "歌ってみた"), ("views.html", "再生回数"), ("magazines.html", "雑誌インタビュー"),
        ("release.html", "リリース"), ("live.html", "ライブ"), ("tieup.html", "タイアップ"), ("mv.html", "MV"), ("x.html", "公式Xまとめ"),
        ("schedule.html", "これからの予定"), ("about.html", "この基地について")]
 
@@ -400,6 +423,13 @@ main>section.glass::after{content:"";position:absolute;right:12px;top:12px;width
 .cv .c .ln a{background:#000;color:var(--bc);border:1px solid var(--bc)}.cv .c .ln a:hover{background:#1a1a1a}
 .cv .c .ln a.y{--bc:#ff4d6a}.cv .c .ln a.n{--bc:#e6e6e6}
 .cv .c .tag{display:inline-block;font-size:11px;color:var(--ac2);border:1px solid var(--ac2);border-radius:99px;padding:0 7px;margin-left:4px}
+.vc{display:block;font-size:12px;font-weight:400;color:var(--sub);font-variant-numeric:tabular-nums;line-height:1.6}
+.vr{list-style:none;margin:0;padding:0}.vr li{display:grid;grid-template-columns:2em 112px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.vr .no{font-weight:800;color:var(--sub);text-align:right}.vr img{width:112px;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+.vr b{display:block;line-height:1.45}.vr .tag{font-size:11px;color:var(--sub);border:1px solid var(--line);border-radius:99px;padding:0 7px;white-space:nowrap}
+.vr .nums{display:grid;gap:4px;text-align:right;font-variant-numeric:tabular-nums}.vr .nums a{font-size:14px;font-weight:700;text-decoration:none;color:var(--ink);white-space:nowrap}.vr .nums a small{font-weight:400;color:var(--sub);margin-right:6px}.vr .nums a:hover{text-decoration:underline}
+.nx{margin:0;padding-left:1.2em}.flt+.flt{margin-top:8px}
+@media(max-width:600px){.vr li{grid-template-columns:1.6em 80px minmax(0,1fr);gap:8px}.vr img{width:80px}.vr .nums{grid-column:3;text-align:left}}
 footer{background:var(--hd);color:#c8cde0;font-size:13px;text-align:center;padding:28px 16px;line-height:1.85}footer a{color:#fff}
 footer .fi{max-width:620px;margin:auto}footer p{margin:0 0 14px}footer .f1{font-weight:700;color:#fff;font-size:14px;margin-bottom:10px}footer .fl{margin:0;font-size:12.5px}
 """
@@ -411,6 +441,7 @@ def sidebar():
     return f"""<aside class="side">
 <div class="box"><h2>🔑 この基地について</h2><p class="note">Ado さんの歩みを、ニコニコ動画のころから今まで、あなたと一緒にたどれる<b>非公式</b>の年表サイトです。毎月のイベントごとに書き足していきます。公式とは関係ありません。</p></div>
 <div class="box"><h2>🎤 歌ってみた</h2><p class="note">Ado さんの歌声の原点を、投稿順にたどれます。</p><ul><li><a href="{{R}}covers.html">歌ってみた まとめ（{sum(1 for e in T if e["cat"] == "cover") + 1} 曲）</a></li></ul></div>
+<div class="box"><h2>▶ 再生回数</h2><p class="note">みんなで聴いてきた回数を、歌ってみたも一緒に毎朝記録しています。</p><ul><li><a href="{{R}}views.html">再生回数の記録</a></li></ul></div>
 <div class="box"><h2>📚 雑誌インタビュー</h2><p class="note">Ado さんの言葉に、誌面でも触れられます。公式 X で告知された表紙・インタビュー・対談をまとめました。</p><ul><li><a href="{{R}}magazines.html">雑誌インタビュー まとめ（{len(MAGS)} 件）</a></li></ul></div>
 <div class="box"><h2>🗺 時代でたどる</h2><ul>{eras}</ul></div>
 <div class="box sticky"><h2>📅 年でたどる</h2><ul>{years}</ul>
@@ -600,7 +631,7 @@ def build():
         by = f'<small style="display:block;font-weight:400;color:var(--sub)">{esc(m["by"])}</small>' if m.get("by") else ""
         nl = f' ／ <a href="{nico_url(m["nico"])}" target="_blank" rel="noopener" style="font-weight:400;font-size:12.5px">ニコニコ</a>' if m.get("id") and m.get("nico") else ""
         k = next((kk for kk, mm in MV.items() if mm is m), None)
-        return f'<div><a href="{href}" target="_blank" rel="noopener"><img src="{src}" alt="" loading="lazy">{esc(m["title"])}</a>{by}<small style="color:var(--sub);font-size:12px">{svc}{nl}</small>{credit_line(k) if k else ""}</div>'
+        return f'<div><a href="{href}" target="_blank" rel="noopener"><img src="{src}" alt="" loading="lazy">{esc(m["title"])}</a>{by}<small style="color:var(--sub);font-size:12px">{svc}{nl}</small>{vline(m)}{credit_line(k) if k else ""}</div>'
     for kind, lead in [("オリジナル", "オリジナル曲の MV"), ("ウタ", "映画『ONE PIECE FILM RED』ウタの歌唱曲"),
                        ("ライブ映像", "公式のライブ映像（押すと YouTube で開きます）"), ("feat", "feat.・客演（ボカロP・アーティストの公式動画）"), ("歌ってみた", "歌ってみた・カバー"),
                        ("ニコニコのみ", "ニコニコ動画だけの歌ってみた")]:
@@ -650,7 +681,7 @@ def build():
             name = re.sub(r"^.*?「(.+)」.*$", r"\1", e["title"])
             tag = '<span class="tag">ニコニコのみ</span>' if typ == "nico" else ""
             cards.append(f'<div class="c" data-t="{typ}"><img src="{src}" alt="" loading="lazy"><div class="b"><b>{esc(name)}{tag}</b>'
-                         f'<span class="d">{fmt(e["date"])} 初投稿</span><div class="ln">{"".join(links)}</div></div></div>')
+                         f'<span class="d">{fmt(e["date"])} 初投稿</span>{"".join(vline(m) for m in ms)}<div class="ln">{"".join(links)}</div></div></div>')
         blocks.append(f'<section class="yb"><h2 class="yr" id="c{y}">{y}年 <small style="font-size:14px;color:var(--sub)">{len(cards)} 曲</small></h2><div class="cv">{"".join(cards)}</div></section>')
     total = len(cov)
     jump = " ".join(f'<a href="#c{y}">{y}</a>' for y in cyears)
@@ -664,6 +695,48 @@ def build():
 document.querySelectorAll('.cv .c').forEach(function(c){{c.style.display=(f==='all'||c.dataset.t===f)?'':'none'}});
 document.querySelectorAll('.yb').forEach(function(s){{s.style.display=[].some.call(s.querySelectorAll('.c'),function(c){{return c.style.display!=='none'}})?'':'none'}})}}}})</script>''',
          crumb=["歌ってみた まとめ"])
+
+    # 再生回数
+    GRP = {"オリジナル": ("orig", "オリジナル"), "ウタ": ("orig", "ウタ"), "歌ってみた": ("cover", "歌ってみた"), "ニコニコのみ": ("cover", "歌ってみた"), "feat": ("feat", "客演")}
+    seen, vs = set(), []
+    for k, m in MV.items():
+        vid = m.get("id") or m.get("nico")
+        if m["kind"] not in GRP or vid in seen or not (vc(m, "yt") or vc(m, "nico")):
+            continue
+        seen.add(vid)
+        vs.append((re.sub(r"^cover:", "", k), m, vc(m, "yt"), vc(m, "nico")))
+    vs.sort(key=lambda x: (-x[2], -x[3]))
+    if vs:
+        rows = ""
+        for nm, m, y, n in vs:
+            g, gl = GRP[m["kind"]]
+            nums = (f'<a href="{watch(m["id"])}" target="_blank" rel="noopener"><small>YouTube</small>{man(y)}</a>' if y else "") + \
+                   (f'<a href="{nico_url(m["nico"])}" target="_blank" rel="noopener"><small>ニコニコ</small>{man(n)}</a>' if n else "")
+            rows += (f'<li data-g="{g}" data-y="{y}" data-n="{n}"><span class="no"></span><img src="{thumb_url(m["id"], "mqdefault") if m.get("id") else m["nico_thumb"]}" alt="" loading="lazy">'
+                     f'<span><b>{esc(nm)}</b><span class="tag">{gl}</span></span><span class="nums">{nums}</span></li>')
+        # 次の節目: YouTube は 1000万回と 1 億回ごと、ニコニコは 100万回ごと。節目の 8 割を超えたものだけ
+        near = []
+        for nm, m, y, n in vs:
+            ty = 10_000_000 if y < 10_000_000 else (y // 100_000_000 + 1) * 100_000_000
+            tn = (n // 1_000_000 + 1) * 1_000_000
+            near += [(v / t, nm, GRP[m["kind"]][1], s, t, t - v) for v, t, s in ((y, ty, "YouTube"), (n, tn, "ニコニコ動画")) if v >= t * 0.8]
+        near.sort(key=lambda x: -x[0])
+        nearh = "".join(f"<li><b>{esc(a[1])}</b>（{a[2]}）— {a[3]}で {man(a[4])}まで あと {man(a[5])}</li>" for a in near[:8])
+        cnt = lambda g, i, t: sum(1 for x in vs if (g is None or GRP[x[1]["kind"]][0] == g) and x[i] >= t)
+        page("views.html", "再生回数の記録", f"Ado さんの MV・歌ってみた・客演 {len(vs)} 曲の YouTube とニコニコ動画の再生回数を、毎朝の数字で並べました。",
+             f'''<section><h1>再生回数の記録</h1><p class="lead">あなたが聴いた一回も、この数字のどこかに入っています。Ado さんの MV・歌ってみた・客演 {len(vs)} 曲の、YouTube とニコニコ動画の再生回数です。曲を生んだ作り手の皆さんにも感謝を込めて。</p>
+<div class="stats"><div><b>{cnt(None, 2, 100_000_000)}</b>曲が YouTube 1億回超え</div><div><b>{cnt("cover", 2, 10_000_000)}</b>曲の歌ってみたが YouTube 1000万回超え</div><div><b>{cnt(None, 3, 1_000_000)}</b>曲がニコニコ 100万回超え</div></div>
+<p class="notice" style="margin-top:12px">{fmt(VIEWS["date"])} 時点。YouTube とニコニコ動画に表示されている数字を、毎朝記録しています。曲ごとに代表の動画 1 本の回数で、ライブ映像・ショート・別バージョンは足していません。</p></section>
+{f'<section><h2 class="sec-t">🎉 もうすぐの節目</h2><ul class="nx">{nearh}</ul></section>' if nearh else ""}
+<section><div class="flt" id="fg"><button class="on" data-f="all">すべて</button><button data-f="orig">オリジナル・ウタ</button><button data-f="cover">歌ってみた</button><button data-f="feat">客演</button></div>
+<div class="flt" id="fs"><button class="on" data-s="y">YouTube の多い順</button><button data-s="n">ニコニコの多い順</button></div>
+<ol class="vr" id="vr">{rows}</ol>
+<p>あなたがいちばん多く再生した一曲は、どれですか？</p></section>
+<script>(function(){{var ol=document.getElementById('vr'),L=[].slice.call(ol.children),g='all',s='y';
+function go(){{var i=0;L.sort(function(a,b){{return b.dataset[s]-a.dataset[s]}}).forEach(function(e){{var ok=(g==='all'||e.dataset.g===g)&&+e.dataset[s]>0;e.style.display=ok?'':'none';if(ok)e.firstChild.textContent=++i;ol.appendChild(e)}})}}
+function on(id,f){{[].forEach.call(document.querySelectorAll('#'+id+' button'),function(b){{b.onclick=function(){{[].forEach.call(b.parentNode.children,function(x){{x.classList.toggle('on',x===b)}});f(b);go()}}}})}}
+on('fg',function(b){{g=b.dataset.f}});on('fs',function(b){{s=b.dataset.s}});go()}})()</script>''',
+             crumb=["再生回数の記録"])
 
     # 雑誌インタビュー
     KC = {"表紙・巻頭": "#e0457b", "表紙": "#e0457b", "インタビュー": "#2f5bea", "対談": "#8b5cf6", "特集": "#ca8a04", "ライブレポート": "#16a34a"}
@@ -708,6 +781,7 @@ function go(){{window.twttr&&twttr.widgets?twttr.widgets.load(d):setTimeout(go,3
 <h2>このサイトでやっていること</h2><ul>
 <li>ニコニコ動画の歌ってみた時代から今までのできごとを、年表にまとめています</li>
 <li>毎月、前の月のできごとを書き足します。これからの予定は毎週更新します</li>
+<li>MV・歌ってみたの再生回数（YouTube・ニコニコ動画）を、毎朝記録しています</li>
 <li>情報は公式発表・報道・Wikipedia などの公開情報をもとにしています。まちがいに気づいたときは直します</li></ul>
 <h2>やらないこと</h2><ul>
 <li>広告・アフィリエイトは載せません</li>
