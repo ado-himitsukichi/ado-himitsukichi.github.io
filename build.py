@@ -714,10 +714,10 @@ document.querySelectorAll('.yb').forEach(function(s){{s.style.display=[].some.ca
                    (f'<a href="{nico_url(m["nico"])}" target="_blank" rel="noopener"><small>ニコニコ</small>{man(n)}</a>' if n else "")
             rows += (f'<li data-g="{g}" data-y="{y}" data-n="{n}"><span class="no"></span><img src="{thumb_url(m["id"], "mqdefault") if m.get("id") else m["nico_thumb"]}" alt="" loading="lazy">'
                      f'<span><b>{esc(nm)}</b><span class="tag">{gl}</span></span><span class="nums">{nums}</span></li>')
-        # 次の節目: YouTube は 1000万回と 1 億回ごと、ニコニコは 100万回ごと。節目の 8 割を超えたものだけ
+        # 次の節目: YouTube は 1000万回と 1 億回ごと（歌ってみたは 1000万回ごと）、ニコニコは 100万回ごと。節目の 8 割を超えたものだけ
         near = []
         for nm, m, y, n in vs:
-            ty = 10_000_000 if y < 10_000_000 else (y // 100_000_000 + 1) * 100_000_000
+            ty = (y // 10_000_000 + 1) * 10_000_000 if y < 10_000_000 or GRP[m["kind"]][0] == "cover" else (y // 100_000_000 + 1) * 100_000_000
             tn = (n // 1_000_000 + 1) * 1_000_000
             near += [(v / t, nm, GRP[m["kind"]][1], s, t, t - v) for v, t, s in ((y, ty, "YouTube"), (n, tn, "ニコニコ動画")) if v >= t * 0.8]
         near.sort(key=lambda x: -x[0])
