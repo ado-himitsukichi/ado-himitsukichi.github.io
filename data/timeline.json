@@ -2181,6 +2181,13 @@
   "sfid": "37ff943"
  },
  {
+  "date": "2026-05-07",
+  "cat": "tieup",
+  "title": "ゲーム『STRANGER THAN HEAVEN』出演とメインテーマ参加を発表",
+  "note": "セガの新作ゲームに白井恵子役で出演し、Snoop Dogg さんたちと歌うメインテーマにも参加すると発表された。",
+  "big": true
+ },
+ {
   "date": "2026-05-12",
   "cat": "tieup",
   "title": "「春に舞う」（ABEMA『今日、好きになりました。』主題歌）",
@@ -2587,6 +2594,14 @@
  },
  {
   "date": "2026-12-12",
+  "cat": "media",
+  "title": "ニコニコ 20 周年記念特番に出演",
+  "note": "歌い手としての出発点になったニコニコ動画の 20 周年を、生配信の特番でお祝いした。",
+  "big": false,
+  "x": "https://twitter.com/ado1024imokenp/status/2131724793271771269"
+ },
+ {
+  "date": "2026-12-12",
   "cat": "cover",
   "title": "「Bad Apple!!」を歌ってみた",
   "note": "ニコニコ動画だけに投稿（YouTube にはありません）。",
@@ -2596,11 +2611,62 @@
   ]
  },
  {
-  "date": "2026-12-12",
+  "date": "2026-12-15",
   "cat": "media",
-  "title": "ニコニコ 20 周年記念特番に出演",
-  "note": "歌い手としての出発点になったニコニコ動画の 20 周年を、生配信の特番でお祝いした。",
+  "title": "「バナナサンド 2027元日SP」出演決定",
+  "note": "元日の特番で「ハモリ我慢ゲーム」に再挑戦し、「唱」「モンストロ」「歌舞伎町の女王」の 3 曲に挑む。",
+  "big": false
+ },
+ {
+  "date": "2026-12-16",
+  "cat": "release",
+  "title": "「La Gata Bajo La Lluvia」先行配信・MV 公開",
+  "note": "Ado さん初のスペイン語の歌。『歌ってみたアルバム その２』より先行配信され、雨の街と黒猫を描いたアニメの MV も公開された。",
   "big": false,
-  "x": "https://twitter.com/ado1024imokenp/status/2131724793271771269"
+  "videos": [
+   "cover:La Gata Bajo La Lluvia"
+  ]
+ },
+ {
+  "date": "2026-12-16",
+  "cat": "cover",
+  "title": "「La Gata Bajo La Lluvia」を歌ってみた",
+  "note": "YouTube に投稿。",
+  "big": false,
+  "videos": [
+   "cover:La Gata Bajo La Lluvia"
+  ]
+ },
+ {
+  "date": "2026-12-17",
+  "cat": "feat",
+  "title": "「STRANGER THAN HEAVEN」（ゲームのメインテーマ）配信",
+  "note": "Snoop Dogg さん・Tori Kelly さん・藤原聡さんと歌う 4 人の共演曲。RGGスタジオ公式がリリックビデオを公開した。",
+  "big": true,
+  "tieup": {
+   "work": "ゲーム『STRANGER THAN HEAVEN』メインテーマ",
+   "videos": [
+    {
+     "id": "AyxNPS-4To0",
+     "kind": "リリックビデオ",
+     "title": "メインテーマ「STRANGER THAN HEAVEN」リリックビデオ",
+     "by": "RGGスタジオ 公式"
+    }
+   ]
+  }
+ },
+ {
+  "date": "2026-12-18",
+  "cat": "media",
+  "title": "紅白で歌う曲が「2026紅白スペシャルメドレー」に決定",
+  "note": "「真夜中のドア〜Stay With Me」と「綺羅」をつなぐ特別メドレーを大晦日に歌う。",
+  "big": false
+ },
+ {
+  "date": "2026-12-18",
+  "cat": "tieup",
+  "title": "JR東海「推し旅」コラボ第2弾 決定（12/25 開始）",
+  "note": "歌ってみたツアーを記念した企画で、ORIHARA さんの描き下ろしイラストや新幹線の車内限定トークが用意される。",
+  "big": false
  }
 ]

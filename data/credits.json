@@ -885,5 +885,17 @@
    "name": "Naohiro Yako（flapper3）",
    "x": "yako_FLPR3"
   }
+ ],
+ "cover:La Gata Bajo La Lluvia": [
+  {
+   "role": "イラスト",
+   "name": "生",
+   "x": "8_9_9_"
+  },
+  {
+   "role": "映像",
+   "name": "ZIIEK",
+   "x": "ZIIEK_VETH"
+  }
  ]
 }
