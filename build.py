@@ -70,6 +70,8 @@ CREDITS = json.load(open(os.path.join(ROOT, "data", "credits.json"), encoding="u
 _vp = os.path.join(ROOT, "data", "views.json")
 VIEWS = json.load(open(_vp, encoding="utf-8")) if os.path.exists(_vp) else {"date": "", "yt": {}, "nico": {}}
 MAGS = sorted(json.load(open(os.path.join(ROOT, "data", "magazines.json"), encoding="utf-8")), key=lambda e: e["date"])
+_g = json.load(open(os.path.join(ROOT, "data", "goods.json"), encoding="utf-8"))  # 公式発表から: グッズ（商品名・当時の税込価格・販売期間）
+GOODS, GOODS_CHECKED = sorted(_g["goods"], key=lambda e: e["periods"][0]["s"], reverse=True), _g["checked"]
 T = sorted(json.load(open(os.path.join(ROOT, "data", "timeline.json"), encoding="utf-8")),
            key=lambda e: e["date"])
 
@@ -301,7 +303,7 @@ def timeline(events, by_year=True):
 
 YEARS = sorted({e["date"][:4] for e in T})
 
-NAV = [("index.html", "基地トップ"), ("timeline.html", "全部の年表"), ("era/hajimari.html", "ニコニコ時代"), ("covers.html", "歌ってみた"), ("views.html", "再生回数"), ("magazines.html", "雑誌インタビュー"),
+NAV = [("index.html", "基地トップ"), ("timeline.html", "全部の年表"), ("era/hajimari.html", "ニコニコ時代"), ("covers.html", "歌ってみた"), ("views.html", "再生回数"), ("magazines.html", "雑誌インタビュー"), ("goods.html", "グッズ一覧"),
        ("release.html", "リリース"), ("live.html", "ライブ"), ("tieup.html", "タイアップ"), ("mv.html", "MV"), ("x.html", "公式Xまとめ"),
        ("schedule.html", "これからの予定"), ("about.html", "この基地について")]
 
@@ -428,6 +430,14 @@ main>section.glass::after{content:"";position:absolute;right:12px;top:12px;width
 .vr .no{font-weight:800;color:var(--sub);text-align:right}.vr img{width:112px;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
 .vr b{display:block;line-height:1.45}.vr .tag{font-size:11px;color:var(--sub);border:1px solid var(--line);border-radius:99px;padding:0 7px;white-space:nowrap}
 .vr .nums{display:grid;gap:4px;text-align:right;font-variant-numeric:tabular-nums}.vr .nums a{font-size:14px;font-weight:700;text-decoration:none;color:var(--ink);white-space:nowrap}.vr .nums a small{font-weight:400;color:var(--sub);margin-right:6px}.vr .nums a:hover{text-decoration:underline}
+.gd .c .st{float:right;font-size:11.5px;font-weight:700;border-radius:99px;padding:1px 9px;border:1px solid var(--line);color:var(--sub)}
+.gd .c .st.now{background:var(--ac2);border-color:var(--ac2);color:#fff}.gd .c .st.next{border-color:var(--ac);color:var(--ac)}
+.gd .per{list-style:none;margin:6px 0 0;padding:0;font-size:12.5px;color:var(--sub)}.gd .per li{margin:1px 0}
+.gd details{margin-top:10px}.gd summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--ac)}
+.gd .it{list-style:none;margin:8px 0 0;padding:0;font-size:13.5px}.gd .it li{display:flex;gap:10px;justify-content:space-between;padding:5px 0;border-top:1px solid var(--line)}
+.gd .it b{font-weight:700;white-space:nowrap}.gd .it i{font-style:normal;font-size:11px;color:var(--ac2);margin-left:6px;white-space:nowrap}.gd .it li.hit{background:color-mix(in srgb,var(--yl) 28%,transparent)}
+.gd .src{font-size:12.5px;margin:10px 0 0!important}.gd .src a{display:inline-block;margin-right:12px}
+.gq{font:inherit;width:100%;box-sizing:border-box;margin-top:12px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 .nx{margin:0;padding-left:1.2em}.flt+.flt{margin-top:8px}
 @media(max-width:600px){.vr li{grid-template-columns:1.6em 80px minmax(0,1fr);gap:8px}.vr img{width:80px}.vr .nums{grid-column:3;text-align:left}}
 footer{background:var(--hd);color:#c8cde0;font-size:13px;text-align:center;padding:28px 16px;line-height:1.85}footer a{color:#fff}
@@ -443,6 +453,7 @@ def sidebar():
 <div class="box"><h2>🎤 歌ってみた</h2><p class="note">Ado さんの歌声の原点を、投稿順にたどれます。</p><ul><li><a href="{{R}}covers.html">歌ってみた まとめ（{sum(1 for e in T if e["cat"] == "cover") + 1} 曲）</a></li></ul></div>
 <div class="box"><h2>▶ 再生回数</h2><p class="note">みんなで聴いてきた回数を、歌ってみたも一緒に毎朝記録しています。</p><ul><li><a href="{{R}}views.html">再生回数の記録</a></li></ul></div>
 <div class="box"><h2>📚 雑誌インタビュー</h2><p class="note">Ado さんの言葉に、誌面でも触れられます。公式 X で告知された表紙・インタビュー・対談をまとめました。</p><ul><li><a href="{{R}}magazines.html">雑誌インタビュー まとめ（{len(MAGS)} 件）</a></li></ul></div>
+<div class="box"><h2>🎁 グッズ一覧</h2><p class="note">初ライブから今のツアーまで、公式グッズの名前と価格を振り返れます。</p><ul><li><a href="{{R}}goods.html">過去・現在のグッズ一覧（{len(GOODS)} 企画）</a></li></ul></div>
 <div class="box"><h2>🗺 時代でたどる</h2><ul>{eras}</ul></div>
 <div class="box sticky"><h2>📅 年でたどる</h2><ul>{years}</ul>
 <h2 style="margin-top:14px">📣 公式はこちら</h2><ul>
@@ -770,6 +781,49 @@ var d=document.createElement('div');d.className='xpost';d.innerHTML='<blockquote
 function go(){{window.twttr&&twttr.widgets?twttr.widgets.load(d):setTimeout(go,300)}}if(!window.__tw){{window.__tw=1;var s=document.createElement('script');s.src='https://platform.twitter.com/widgets.js';s.async=true;document.body.appendChild(s)}}go()}}}});</script>''',
          crumb=["雑誌インタビュー"])
 
+    # グッズ一覧。販売中・これから・販売終了は、見る日の日付で JS が付ける（作った日のまま古くならないように）
+    GK = {"live": ("ライブグッズ", "#e11d48"), "popup": ("POP-UP・展覧会", "#8b5cf6"), "collab": ("コラボ", "#ea580c"), "special": ("誕生日・記念", "#2f5bea")}
+
+    def gcard(e):
+        per = "".join(f'<li>{esc(p["l"])}: {(fmt(p["s"][:7]) if e.get("month") else fmt(p["s"])) + (("〜" + (fmt(p["e"])[5:] if p["e"][:4] == p["s"][:4] else fmt(p["e"]))) if p.get("e") and p["e"] != p["s"] else "")}</li>' for p in e["periods"])
+        its = "".join(f'<li><span>{esc(i["n"])}{"<i>" + esc(i["t"]) + "</i>" if i.get("t") else ""}</span><b>{esc(i.get("p", ""))}</b></li>' for i in e["items"])
+        src = "".join(f'<a href="{esc(u["u"])}" target="_blank" rel="noopener">{esc(u["l"])}</a>' for u in e["src"])
+        pj = esc(json.dumps([[p["s"], p.get("e", "")] for p in e["periods"]]))
+        note = f'<p>{esc(e["note"])}</p>' if e.get("note") else ""
+        return (f'<div class="c" data-g="{e["kind"]}" data-p="{pj}"{" data-open=1" if e.get("open") else ""}><span class="st"></span>'
+                f'<span class="k" style="--c:{GK[e["kind"]][1]}">{GK[e["kind"]][0]}</span><div class="mz">{esc(e["title"])}</div><div class="is">{esc(e["sub"])}</div>'
+                f'<ul class="per">{per}</ul>{note}<details><summary>{len(e["items"])} 品の名前{"と価格" if any(i.get("p") for i in e["items"]) else ""}を見る</summary><ul class="it">{its}</ul></details><p class="src">{src}</p></div>')
+
+    gyears = sorted({e["periods"][0]["s"][:4] for e in GOODS}, reverse=True)
+    gblocks = "".join(f'<section class="yb"><h2 class="yr" id="g{y}">{y}年</h2><div class="mg">{"".join(gcard(e) for e in GOODS if e["periods"][0]["s"][:4] == y)}</div></section>' for y in gyears)
+    n_items = sum(len(e["items"]) for e in GOODS)
+    pens = [("2022年", "ローズペンライト", "喜劇・カムパネルラ", "4,500円"), ("2022〜2023年", "夜空を照らすペンライト", "蜃気楼", "4,500円"), ("2023年", "クールにキメてこっ★ペンライト", "マーズ", "4,500円"),
+            ("2024年", "流石に多いカナ？でもかわいいでしょう？！ペンライト", "モナ・リザの横顔", "4,500円"), ("2025年〜", "大進化！割とデカいかも？！キラキラペンライト", "Hibana から歌ってみたツアー2027 まで", "6,500円")]
+    penh = "".join(f'<li><b>{esc(n)}</b>（{esc(p)}）<br><small>{y}｜{esc(l)}</small></li>' for y, n, l, p in pens)
+    page("goods.html", "グッズ一覧", f"Ado さんの公式グッズを、初ライブ「喜劇」から今のツアー・コラボまで {len(GOODS)} 企画、商品名・当時の価格・販売期間つきでまとめました。",
+         f'''<section><h1>グッズ一覧（過去・現在）</h1><p class="lead">あのライブで買ったグッズの名前や、いま手に入るものがすぐ見つかります。ライブ・POP-UP・コラボ・誕生日の公式グッズを、公式発表の商品名と価格でまとめました。</p>
+<div class="stats"><div><b>{len(GOODS)}</b>企画</div><div><b>{n_items}</b>品（のべ）</div><div><b>{gyears[-1]}〜{gyears[0]}</b>年</div></div>
+<input class="gq" id="gq" type="search" placeholder="グッズの名前でさがす（例: ペンライト、はちゃん）" aria-label="グッズの名前でさがす">
+<div class="flt" id="gs"><button class="on" data-s="all">すべての時期</button><button data-s="now">いま販売中</button><button data-s="next">これから</button><button data-s="end">過去のグッズ</button></div>
+<div class="flt" id="gk"><button class="on" data-k="all">すべての種類</button>{"".join(f'<button data-k="{k}">{v[0]}</button>' for k, v in GK.items())}</div>
+<p style="margin:10px 0 0;font-size:14px" id="gn" aria-live="polite">年へジャンプ: {" ".join(f'<a href="#g{y}">{y}</a>' for y in gyears)}</p>
+<p class="notice" style="margin-top:12px">価格は発表当時の税込価格です（海外会場はドル）。「販売中」は発表された販売期間をもとにした表示で、売り切れのこともあります。グッズの写真は、各カードの公式ページで見られます。CD・映像作品は<a href="{{R}}release.html">リリース</a>にまとめています。確認日: {fmt(GOODS_CHECKED)}</p></section>
+<section><h2 class="sec-t">ペンライトでたどる5本</h2><p>名前を並べると、そのときのツアーがよみがえります。2024年の「心臓」だけは公式ペンライトの販売がなく、来場者に貸し出された FreFlow（フリフラ）で客席が光りました。</p><ol class="nx">{penh}</ol></section>
+<div class="gd" id="gd">{gblocks}</div><section id="g0" style="display:none"><p>見つかりませんでした。別の言葉や、「すべて」に戻してさがしてみてください。</p></section>
+<section><p>一つひとつのグッズを形にしてきた Ado さん、ORIHARA さん、制作と販売に関わる皆さんに感謝しています。手元のグッズの名前を、上の検索でひとつ調べてみてください。</p><p>あなたがいちばん大切にしているグッズは、どれですか？</p></section>
+<script>(function(){{var d=new Date(),z=function(n){{return('0'+n).slice(-2)}},t=d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate()),C=[].slice.call(document.querySelectorAll('#gd .c')),q=document.getElementById('gq'),S='all',K='all',
+N=function(s){{return s.normalize('NFKC').toLowerCase().replace(/\\s/g,'')}};
+C.forEach(function(c){{var p=JSON.parse(c.dataset.p),st=c.querySelector('.st'),now=p.some(function(x){{return x[0]<=t&&(x[1]?t<=x[1]:!!c.dataset.open)}}),f=p.filter(function(x){{return x[0]>t}}).sort()[0];
+c.dataset.s=now?'now':f?'next':'end';st.textContent=now?'販売中':f?(+f[0].slice(5,7))+'/'+(+f[0].slice(8))+' から':'販売終了';st.className='st '+c.dataset.s;
+if(c.dataset.g==='collab'&&/推し旅/.test(c.querySelector('.mz').textContent))st.textContent=now?'開催中':f?st.textContent:'終了';
+c._h=N(c.querySelector('.mz').textContent+c.querySelector('.is').textContent);c._i=[].map.call(c.querySelectorAll('.it li'),function(l){{return[l,N(l.textContent)]}})}});
+function go(){{var w=N(q.value),n=0;C.forEach(function(c){{var h=0;c._i.forEach(function(x){{var o=!!w&&x[1].indexOf(w)>=0;x[0].classList.toggle('hit',o);if(o)h++}});
+var ok=(S==='all'||c.dataset.s===S)&&(K==='all'||c.dataset.g===K)&&(!w||h||c._h.indexOf(w)>=0);c.style.display=ok?'':'none';c.querySelector('details').open=!!(w&&h);if(ok)n++}});
+[].forEach.call(document.querySelectorAll('#gd .yb'),function(s){{s.style.display=[].some.call(s.querySelectorAll('.c'),function(c){{return c.style.display!=='none'}})?'':'none'}});document.getElementById('g0').style.display=n?'none':''}}
+[['gs','s'],['gk','k']].forEach(function(a){{var bs=document.querySelectorAll('#'+a[0]+' button');[].forEach.call(bs,function(b){{b.onclick=function(){{[].forEach.call(bs,function(x){{x.classList.toggle('on',x===b)}});if(a[1]==='s')S=b.dataset.s;else K=b.dataset.k;go()}}}})}});
+q.oninput=go}})()</script>''',
+         crumb=["グッズ一覧"])
+
     # 予定
     page("schedule.html", "これからの予定", "Ado さんのこれからのライブ・リリース・テレビ出演などの予定。毎週更新。",
          '<section><h1>これからの予定</h1><p class="lead">次に Ado さんの歌声に会える日が、ひと目でわかります。ライブ・リリース・放送・チケットの予定をまとめています。</p></section>'
@@ -782,6 +836,7 @@ function go(){{window.twttr&&twttr.widgets?twttr.widgets.load(d):setTimeout(go,3
 <li>ニコニコ動画の歌ってみた時代から今までのできごとを、年表にまとめています</li>
 <li>毎月、前の月のできごとを書き足します。これからの予定は毎週更新します</li>
 <li>MV・歌ってみたの再生回数（YouTube・ニコニコ動画）を、毎朝記録しています</li>
+<li>ライブやコラボの公式グッズを、公式発表の商品名・価格・販売期間でまとめています</li>
 <li>情報は公式発表・報道・Wikipedia などの公開情報をもとにしています。まちがいに気づいたときは直します</li></ul>
 <h2>やらないこと</h2><ul>
 <li>広告・アフィリエイトは載せません</li>
