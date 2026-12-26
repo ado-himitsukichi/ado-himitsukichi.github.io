@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "goods": [
   {
    "kind": "live",
@@ -2393,7 +2393,7 @@
      "u": "https://cloud9pro.co.jp/news/p/16100/"
     }
    ],
-   "note": "数量限定。完売の表示は 2026年12月23日に公式ページで見たものです。",
+   "note": "数量限定。完売の表示は 2026年12月27日に公式ページで見たものです。",
    "open": true
   },
   {
@@ -2606,7 +2606,7 @@
      "u": "https://factory.dmm.com/title/adp/"
     }
    ],
-   "note": "発売日は「2026年4月予定」と案内されたものです。販売終了の表示は 2026年12月23日に見たもので、BOX 売りもあります。",
+   "note": "発売日は「2026年4月予定」と案内されたものです。販売終了の表示は 2026年12月27日に見たもので、BOX 売りもあります。",
    "open": true,
    "month": true
   },
@@ -3159,6 +3159,35 @@
    ],
    "note": "価格は発表に書かれていません。",
    "past": true
+  },
+  {
+   "kind": "special",
+   "title": "4カットフォトホルダー（歌ってみたアルバム その2）",
+   "sub": "Photoism フォトフレーム第2弾に合わせた写真入れ",
+   "periods": [
+    {
+     "l": "UNIVERSAL MUSIC STORE 受注販売",
+     "s": "2026-12-23"
+    }
+   ],
+   "items": [
+    {
+     "n": "4カットフォトホルダー / Adoの歌ってみたアルバム その2",
+     "p": "1,980円"
+    }
+   ],
+   "src": [
+    {
+     "l": "発売のお知らせ（写真つき）",
+     "u": "https://www.universal-music.co.jp/ado/news/2026-12-24/"
+    },
+    {
+     "l": "UNIVERSAL MUSIC STORE の商品ページ",
+     "u": "https://store.universal-music.co.jp/products/pdzv1449"
+    }
+   ],
+   "note": "お届けは 2027年2月7日以降の予定です。海外からの注文は、公式発表に案内されたショップで受け付けています。",
+   "open": true
   },
   {
    "kind": "special",

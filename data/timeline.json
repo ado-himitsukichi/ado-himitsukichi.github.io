@@ -2568,6 +2568,13 @@
   "big": false
  },
  {
+  "date": "2026-11-28",
+  "cat": "tieup",
+  "title": "Roblox「Sol’s RNG」ゲーム内コンサート「Ado’s TAKEOVER」第1回",
+  "note": "Ado さんのアバターが歌う約 70 分のステージで、全 4 回の 1 回目。曲は「うっせぇわ」「唱」「踊」「ビバリウム」「モンストロ」の 5 曲。",
+  "big": false
+ },
+ {
   "date": "2026-12-02",
   "cat": "award",
   "title": "Spotify 年間ランキング「海外で最も再生された国内アーティスト」2 年連続 1 位",
@@ -2599,6 +2606,13 @@
   "note": "歌い手としての出発点になったニコニコ動画の 20 周年を、生配信の特番でお祝いした。",
   "big": false,
   "x": "https://twitter.com/ado1024imokenp/status/2131724793271771269"
+ },
+ {
+  "date": "2026-12-12",
+  "cat": "tieup",
+  "title": "Roblox「Sol’s RNG」ゲーム内コンサート「Ado’s TAKEOVER」第2回",
+  "note": "全 4 回の 2 回目。日本時間 17:10 開演で、アバターが 5 曲を歌うゲーム内のステージ。",
+  "big": false
  },
  {
   "date": "2026-12-12",
@@ -2668,5 +2682,70 @@
   "title": "JR東海「推し旅」コラボ第2弾 決定（12/25 開始）",
   "note": "歌ってみたツアーを記念した企画で、ORIHARA さんの描き下ろしイラストや新幹線の車内限定トークが用意される。",
   "big": false
+ },
+ {
+  "date": "2026-12-23",
+  "cat": "release",
+  "title": "『Adoの歌ってみたアルバム その２』発売",
+  "note": "ボカロ・J-POP・洋楽から選んだカバー 9 曲に、CD だけのライブ音源 1 曲を加えた全 10 曲。通常盤と初回限定アクリルスタンド盤があり、配信も同じ日に始まった。",
+  "big": true,
+  "x": "https://twitter.com/ado_staff/status/2135391158432145678"
+ },
+ {
+  "date": "2026-12-24",
+  "cat": "media",
+  "title": "ゲーム『Ib』リメイク版のライブ配信",
+  "note": "大好きで、自分で遊ぶ日まで取っておいたというゲームを YouTube でライブ配信。",
+  "big": false
+ },
+ {
+  "date": "2026-12-24",
+  "cat": "cover",
+  "title": "「くちばしにチェリー」を歌ってみた",
+  "note": "YouTube に投稿。",
+  "big": false,
+  "videos": [
+   "cover:くちばしにチェリー"
+  ]
+ },
+ {
+  "date": "2026-12-25",
+  "cat": "award",
+  "title": "「La Gata Bajo La Lluvia」がメキシコとグアテマラの iTunes で 1 位",
+  "note": "初めてのスペイン語の歌が中南米の 2 か国で 1 位になったと、Ado Staff が報告した。",
+  "big": false,
+  "x": "https://twitter.com/ado_staff/status/2136294277508735065"
+ },
+ {
+  "date": "2026-12-25",
+  "cat": "media",
+  "title": "紅白のステージにキタニタツヤさんの参加が決定",
+  "note": "「綺羅」を作詞・作曲したキタニタツヤさんが、大晦日の Ado さんのステージにゲストベーシストとして加わる。",
+  "big": false
+ },
+ {
+  "date": "2026-12-25",
+  "cat": "media",
+  "title": "FM北海道「IMAREAL」に出演",
+  "note": "夕方 18 時台のラジオ番組への出演を、Ado Staff が当日に告知した。",
+  "big": false
+ },
+ {
+  "date": "2026-12-25",
+  "cat": "cover",
+  "title": "「アンノウン・マザーグース」を歌ってみた",
+  "note": "YouTube に投稿。",
+  "big": false,
+  "videos": [
+   "cover:アンノウン・マザーグース"
+  ]
+ },
+ {
+  "date": "2026-12-26",
+  "cat": "tieup",
+  "title": "Roblox「Sol’s RNG」ゲーム内コンサート「Ado’s TAKEOVER」第3回",
+  "note": "全 4 回の 3 回目。世界中の人が参加しやすいよう、開演が 17:10 から 14:00（日本時間）に早まった。",
+  "big": false,
+  "x": "https://twitter.com/ado_staff/status/2133879969310998556"
  }
 ]

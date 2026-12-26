@@ -897,5 +897,29 @@
    "name": "ZIIEK",
    "x": "ZIIEK_VETH"
   }
+ ],
+ "cover:くちばしにチェリー": [
+  {
+   "role": "イラスト",
+   "name": "オドリ",
+   "x": "odori_kusimiya"
+  },
+  {
+   "role": "映像",
+   "name": "Cymo",
+   "x": "Re_lightnovel"
+  }
+ ],
+ "cover:アンノウン・マザーグース": [
+  {
+   "role": "イラスト",
+   "name": "豆の素",
+   "x": "mamenomoto39"
+  },
+  {
+   "role": "映像",
+   "name": "ﾅﾑﾙ",
+   "x": "nmrgtk"
+  }
  ]
 }
